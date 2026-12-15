@@ -1,0 +1,225 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,amsmath,amsthm,microtype}
+\usepackage[paper=a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{navy}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=navy,linkcolor=navy,citecolor=navy]{hyperref}
+\hypersetup{pdftitle={One matrix entry can recognize any computably enumerable set over the range of i times B to the i},pdfauthor={Willy Nilsson}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\U}{\mathcal U_B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sol}{\operatorname{Sol}}
+\newcommand{\link}[2]{\href{https://github.com/WillyNilsson/one-entry-lean/blob/c8dc0188a1f7f4076a3ff04574313a0fc5071be5/lean/FixedQuery/#1.lean}{\texttt{#2}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[One varying matrix entry]{One matrix entry can recognize any computably\\enumerable set over the range of $iB^i$}
+\author{Willy Nilsson}
+\date{15 December 2026, second edition}
+\thanks{Independent researcher. Willy Nilsson directed the research. ChatGPT and Codex developed the mathematical argument, Lean proofs and text. This manuscript extends Section 6 of \cite{fixed}. The external single-fold proof is due to OpenAI \cite{sf}. No independent human review or claim of priority.}
+\begin{document}
+\begin{abstract}
+Fix an integer $B\ge2$ and restrict every variable of a system of homogeneous linear equations and strict inequalities to values $iB^i$ with $i$ a nonnegative integer. Leave one matrix entry blank. The sets of natural numbers that can fill this blank and make the system solvable are exactly the computably enumerable sets. One can require at most one solution and use a common number of columns for all sets and bases. In a separate normalization every fixed coefficient is $0$ or $\pm1$ and each column meets at most three rows. We also construct a single system for each base with finitely many solutions at every parameter, whose counts eventually exceed every total computable function.
+\end{abstract}
+\maketitle
+
+\section{The coefficient is the input}
+Choose an effective universal program numbering and put the program number $z$ in a single blank of a matrix. For the halting set the construction below gives one solution if program $z$ halts on itself and none if it runs forever. Every coordinate of that solution, including the coordinates used to simulate the program, is forced. With ordinary nonnegative integer variables, substituting $z$ would give a decidable Presburger instance.
+
+Write $\N=\{0,1,\ldots\}$, $A_i=iB^i$, $T_i=B^i$, and $\U=\{A_i:i\in\N\}$. A system consists of an integer matrix $A(z)$ and one fixed choice of $=0$ or $<0$ for the scalar product in each row. Its solutions $\Sol_B(z)$ are vectors in $\U^n$. The only entry allowed to vary is $A(z)_{0a}=z$, in an equality row. Call $\{z:\Sol_B(z)\ne\varnothing\}$ the coefficient spectrum.
+
+\begin{theorem}\label{spec}
+The coefficient spectra at each base are precisely the computably enumerable subsets of $\N$. There exist $n$ and a column $a$ such that, for every computably enumerable set $P$ and every $B\ge2$, a system with $n$ columns and blank $a$ has exactly one solution for $z\in P$ and none otherwise.
+\end{theorem}
+
+\begin{theorem}\label{fib}
+One can fix the number of columns and the blank before choosing a computably enumerable relation $E\subseteq\N^2$ and the base. For each such choice there is a system and a total computable label map such that the full solutions at $z$ correspond bijectively to the labels $t$ with $(z,t)\in E$. A partial computable inverse on $(z,t)$ returns the solution exactly when $(z,t)\in E$. Every coordinate has index at least $t$.
+\end{theorem}
+
+In Section 6 of \cite{fixed}, the input $e$ is supplied through the entry $B^e$. This suffices for reductions, but the coefficient spectrum then lies in the powers of $B$. Here the input is $e$ itself, including zero. We leave the highest digit of an auxiliary number free. A single additional coordinate must be both a power of $B$ and a member of $\U$. This fixes the digit and supplies exactly the factor needed in the varying row.
+
+\section{A finite network with unique assignments}
+
+We use the single-fold representation theorem of OpenAI \cite{sf}. Every computably enumerable relation of positive arity is given by the vanishing of one integer polynomial on the inputs and a natural tuple. Each accepted input has exactly one such tuple.
+
+Apply it once to the ternary relation saying that program $k$ halts on the code of $(e,t)$. Fixing one wire to $k$ selects any desired binary relation. Our network uses natural numbers on its wires and tests of four forms.
+\[
+ x=c,\qquad x=y,\qquad x+y=u,\qquad (x\ge3,\ y=2x^2).
+\]
+To see sufficiency, evaluate an integer polynomial as a difference of two natural expressions. Constants split into their positive and negative parts, sums act componentwise and multiplication by a variable acts on each part. Compare the final two values. Products $xy=w$ can be tested using $u=x+3$, $v=y+3$ and $D_j=2j^2$ by imposing
+\[
+ D_{u+v}+48=D_u+D_v+4(w+3)+12u+12v.
+\]
+Indeed cancellation gives $4uv=4w+12u+12v-36$. All scalar multiples in this display can be built by sums. Each new wire is determined by the arguments on successful runs. In particular there is no freedom to choose independent representations of a signed value. The same numbers $h$ of wires and $\ell$ of tests work for all $E$ and $B$. The network includes the input and label wires. We denote their values by $e$ and $t$.
+
+\section{Reading indices through linear tests}
+
+\paragraph{Positions.}
+Each position is represented by two columns $P,Q\in\U$. Require $P>0$ and $BP<Q<2BP$. The representations are exactly
+\[
+       P=A_{m-1},\qquad Q=A_m,\qquad m\ge3.
+\]
+Indeed, a jump of at least two indices gives ratio greater than $B^2\ge2B$, and the adjacent ratio is $Bm/(m-1)$. Write $A_m=Q$ and $T_m=Q-BP$. Thus positions and all their power readings have unique raw pairs. All tests below use only homogeneous linear expressions in these columns, after collecting signed terms.
+
+\paragraph{The anchor.}
+A block consists of a position $m$ and $h+2$ further pairs for powers $V_0(m)<\dots<V_{h+1}(m)$. One distinguished block has position $M$. Require
+\[
+ A_M=\sum_{i=0}^{h+1}V_i(M).
+\]
+Each summand is a power and the exponents are distinct. Divisibility by $B^M$ forces the least exponent to be at least $M$, since after factoring out the least power the remaining sum is $1$ modulo $B$. Write
+\[
+ V_i(M)=B^{M+D+c_i},\qquad
+ 0=c_0<c_1<\cdots<c_{h+1},\qquad
+ M=\sum_{i=0}^{h+1} B^{D+c_i}.
+\]
+The wire values are $v_i=c_i-c_{i-1}-1$ for $1\le i\le h$. Put $X=c_h$, $d=D+c_{h+1}$ and $N=\sum_{i=0}^h B^{D+c_i}$. Thus $M=N+B^d$. At this point the last gap is free.
+
+\paragraph{Working blocks.}
+For each block used, including the anchor, impose
+\begin{align*}
+ T_M &< BT_m, & T_m &< B V_0(M), & T_m &< V_0(m),\\
+ -T_m &< R(m) < V_0(m), && R(m)=A_m-\sum_i V_i(m).
+\end{align*}
+Here $R(m)$ abbreviates a signed linear form. The window tests say $M\le m\le M+D$. The anchor test forces $D>0$. Each summand is divisible by $T_m$, so $R(m)\ge0$. Since $0\le m-M\le D<B^D$, the $h+2$ leading nonzero digits of $m$ are precisely those of $M$. The proposed sum of powers has remainder less than its smallest term, so by uniqueness of base-$B$ expansion it consists of exactly those leading digits of $A_m$. Consequently
+\begin{equation}\label{reads}
+ V_i(m)=B^{m+D+c_i},\qquad R(m)=(m-M)B^m .
+\end{equation}
+Conversely these readings pass every block test in the window. Placing two blocks one wire value apart requires just
+\[
+             V_i(m)=B V_{i-1}(m')\quad\Longleftrightarrow\quad m'=m+v_i .
+\]
+
+\paragraph{Forced window width.}
+Introduce two boundary blocks $p,w$ and impose
+\[
+    T_w=V_0(M),\qquad V_h(p)=V_0(w),\qquad R(p)=4T_w.
+\]
+By \eqref{reads}, $w=M+D=p+X$ and $p-M=4B^X$. Hence $D=X+4B^X$. Both boundary blocks lie in the window and are unique. Crucially, the second comparison uses the \emph{penultimate} power of the block. The top digit is still available.
+
+\section{The square test and the marked column}
+
+\begin{lemma}\label{guard}
+For $a\ge3$, put $H=B^a-1$. There is an $r\in\N$ with
+\[
+       B^b=1+rH^2+2a B^a H,\qquad b<3B^a
+\]
+if and only if $b=2a^2$. When it exists, $r$ is unique and $0<r<B^b$.
+\end{lemma}
+\begin{proof}
+Reduction modulo $H$ gives $b=aq$ since $B^a\equiv1\pmod H$ and $0<B^j-1<H$ for $0<j<a$. The equality forces $q>0$. Expanding $(1+H)^q$ modulo $H^2$ gives $q\equiv 2a\pmod H$. The inequalities $2a<H$ and $q<3B^a/a\le H+1$ give $1\le q\le H$, hence $q=2a$. Conversely $2a^2<3B^a$ by induction from $a=3$. Subtract $1+2a(1+H)H$ from $(1+H)^{2a}$. The first two terms cancel and the coefficient of $H^2$ is $\binom{2a}{2}-2a>0$. Division by $H^2$ gives the required $r$ and the equation gives its upper bound.
+\end{proof}
+
+Allocate seven fresh blocks per test, each with its own digit pairs even when positions coincide. For a constant first move a block from $M$ by $v_i$ and compare $T_{M+v_i}=B^cT_M$. For equality impose two moves to the same block. For addition impose two successive moves and one direct move with the same endpoint. Force every idle block to have position $M$ by equality of its power with $T_M$.
+
+For a square test $b=2a^2$ take one free block $m=M+r$ and six others at
+\[
+ m+a,\quad m+2a,\quad m+b,\quad M+b,\quad M+b+a,\quad M+a.
+\]
+Enforce these positions by the wire moves and impose
+\begin{align*}
+ B^2T_M&<T_{M+a},\\
+ R(m+2a)+R(m)+T_m&=2R(m+a)+T_{m+b},\\
+ R(M+b)&<3T_{M+b+a}.
+\end{align*}
+The first inequality forces $a\ge3$. Divide the last two tests by $T_m$ and $T_{M+b}$ respectively. Equation \eqref{reads} gives precisely Lemma~\ref{guard}. Conversely each wire is less than $X$ and $r<B^b\le B^X$. Every displacement is bounded by $B^X+2(X+1)<D$. This proves both existence and uniqueness of all the test blocks.
+
+\begin{lemma}\label{pivot}
+Use a fourth distinguished block, moved from $M$ by the input wire $e$. Add a single new column $q\in\U$ and impose
+\begin{equation}\label{mark}
+                  q=T_{M+e},\qquad zq=R(M+e).
+\end{equation}
+For each successful network assignment these conditions force $d=N+e$ and $z=e$. Conversely this choice always realizes the assignment.
+\end{lemma}
+\begin{proof}
+For every $u\ge0$,
+\[
+    B^u\in\U\quad\Longleftrightarrow\quad
+    u=B^s+s\ \text{for some }s\in\N .
+\]
+Indeed, $B^u=iB^i$ implies $i\ge1$ and $u\ge i$, whence $i=B^{u-i}$. The converse follows by substitution. This needs no primality of the base.
+
+Since $e<X<B^D$ and the lower unit digits occupy distinct positions from $D$ through $d-1$,
+\[
+      N+e<B^d,\qquad B^d\le M+e<2B^d\le B^{d+1}.
+\]
+For the first inequality compare $N$ with $\sum_{j=D}^{d-1}(B-1)B^j=B^d-B^D$. Also $B^s\le B^s+s<B^{s+1}$. Membership of $q$ therefore forces $s=d$ and then $d=N+e$. Conversely $N\ge B^{D+X}>D+X$ makes $d=N+e$ an allowed top position. Choosing $q=A_{B^d}$ gives $q=T_{M+e}>0$. By \eqref{reads} the last row of \eqref{mark} now reads $zq=eq$, proving the claim including $e=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fib}]
+A solution fixes the indices of every pair. The anchor gives the wire values, and the gate tests give a successful network assignment with $e=z$. Conversely for each permitted label $t$ the network assignment is unique. Its successive gaps give $X,D,N$, and Lemma~\ref{pivot} fixes $d,M,q$. Each boundary, gate and coefficient block is then forced. The first equation in \eqref{mark} uses $q$ with a fixed coefficient. In the second equation all terms other than $zq$ use only the older columns. Thus collection into a matrix leaves one entry exactly $z$.
+
+The total number of columns is $2(h+3)(4+7\ell)+1$. Every ordinary index is at least $M-1\ge t$. The extra index is $B^d\ge t$. Recovering a pair index from a column is a bounded search, extended by a default off the range. This gives a total computable label map. Enumerating all vectors until one passes the tests and has the requested label gives the partial inverse.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{spec}]
+Take $E=\{(z,0):z\in P\}$. The inverse is defined on precisely these pairs. Every solution has label zero, so the entire solution vector is unique. Conversely one can enumerate vectors and test all rows effectively, even without the uniqueness promise.
+\end{proof}
+
+\section{Two consequences}
+
+\begin{corollary}\label{sparse}
+Theorem~\ref{spec} also holds with every fixed entry in $\{-1,0,1\}$ and at most three nonzero entries per column, if the dimension may depend on the set and base.
+\end{corollary}
+\begin{proof}
+Give each variable a chain of copies tied by equalities. Reserve the original for the varying entry. Allocate $|c|$ fresh copies to each fixed coefficient $c$, each with its sign. A copy meets at most one old row and two equality rows. Every extension is forced and projection recovers the old solution. Unused copies, if allocated, are also tied to the chain.
+\end{proof}
+
+\begin{corollary}\label{count}
+There exists a positive strictly increasing function $C\colon\N\to\N$ such that for every $B\ge2$ a system has exactly $C(z)$ solutions for every $z$, all finite in number. For every total computable $f$, $C(z)>f(z)$ for all sufficiently large $z$.
+\end{corollary}
+\begin{proof}
+In a fixed numbering of partial computable functions put
+\[
+ C(z)=z+1+\max\left(\{0\}\cup
+  \{\varphi_i(j):i,j\le z,\ \varphi_i(j)\text{ halts}\}\right).
+\]
+The maximum is finite and nondecreasing. A code for $f$ contributes $f(z)$ as soon as the code is at most $z$. The relation $t<C(z)$ is computably enumerable by dovetailing the finitely many runs and accepting when the running bound exceeds $t$. Apply Theorem~\ref{fib} to this relation. Its labels at $z$ are precisely $0,\ldots,C(z)-1$.
+\end{proof}
+
+\section{What the formal statements cover}
+
+All matrix variables range over $\U$, including the new column $q$. The blank ranges over $\N$. It is a coefficient, so this construction does not give a formula with the input on the right-hand side of a fixed matrix. The common column count assertion and the sparse assertion use different quantifier orders. The proof gives no small numerical bound on this column count.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration in \texttt{FixedQuery.Direct}\\
+\midrule
+Theorem~\ref{spec} & \link{Spectrum}{uniform\_spectrum}, \link{Spectrum}{spectrum}\\
+Theorem~\ref{fib} & \link{DirectMarker}{uniform}, \link{DirectMarker}{Family.matrix}, \link{DirectMarker}{Family.inverse}, \link{DirectMarker}{Family.bounds}\\
+ & \link{DirectMarker}{fibers}, \link{Spectrum}{labeled\_spectrum}\\
+Lemma~\ref{pivot} & \link{DirectIndex}{leading}, \link{DirectValid}{Valid.recover}, \link{DirectBounds}{Valid.sound}, \link{DirectValid}{extend}\\
+Corollary~\ref{sparse} & \link{Spectrum}{sparse\_spectrum}\\
+Corollary~\ref{count} & \link{DirectCount}{finite\_counts}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lemma~\ref{guard} is \link{Square}{FixedQuery.Square.guard\_iff} with the accompanying uniqueness and bound lemmas. The polynomial input is \texttt{OAI.SingleFold.main}. The project includes the proof, its upstream digests and the Lean version adaptations. The proof of the coefficient results is independent of the general fixed-query upper bounds in \cite{fixed}.
+
+\section{How to check the uniform claim}
+
+\paragraph{Which representation theorem is used.}
+The reference in \cite{sf} is the OpenAI manuscript of September 2026, family 242. The proof uses its polynomial statement directly. The \href{https://github.com/WillyNilsson/one-entry-lean/blob/c8dc0188a1f7f4076a3ff04574313a0fc5071be5/lean/OAI/NumberTheory/SingleFold/Model.lean}{model} defines \texttt{MainStatement} as follows. For each $n\ge1$ and each recursively enumerable set $S$ of $n$-tuples of naturals there are $m\ge1$ and a polynomial over $\mathbb Z$ on $n+m$ variables with
+\[
+  \forall x,\quad (x\in S\ \longleftrightarrow\ \exists w,\ P(x,w)=0)
+  \quad\text{and}\quad
+  \forall w,w',\quad P(x,w)=P(x,w')=0\ \Longrightarrow\ w=w'.
+\]
+Here $w,w'\in\N^m$ and the inputs and witnesses are cast to integers before evaluation. The proof is \href{https://github.com/WillyNilsson/one-entry-lean/blob/c8dc0188a1f7f4076a3ff04574313a0fc5071be5/lean/OAI/NumberTheory/SingleFold/Main.lean}{\texttt{OAI.SingleFold.main}}. The older finite-fold and exponential representation results are not the source of this step.
+
+\paragraph{Where uniqueness could be lost.}
+In \link{Synthesis}{Synthesis.lean}, \texttt{Realizes.and} takes disjoint internal variables. The rule \texttt{Realizes.hide} eliminates a block only given uniqueness of that whole block. In particular \texttt{signed} computes a specific pair of natural expressions for a polynomial. Checking only the difference and then guessing such a pair would introduce arbitrary common offsets. The final hidden witness block is unique by the representation theorem. In \link{Single}{Single.lean}, \texttt{networks} applies these rules and numbers the finite ports. In \link{Uniform}{Uniform.lean}, \texttt{uniform\_core} applies this construction once to the three inputs $(k,e,t)$. One constant test on the first port selects $k$. The port numbers, the number of wires and the number of tests are all chosen before the relation.
+
+\paragraph{Quantifiers in Theorem~\ref{fib}.}
+Start with \texttt{Direct.uniform}, which chooses $h,\ell$ before $E$ and $B$. Choose the column count $2(h+3)(4+7\ell)+1$ and the marked column immediately. Only now take $E$ and $B$ and unpack its family $M$. The field \texttt{M.matrix} gives a row count, a matrix and row senses, with equivalence on \emph{each} full tuple. Compose that equivalence with \texttt{M.inverse} and retain \texttt{M.label}. This gives a partial function whose graph consists exactly of the labelled solutions and whose domain is $E$. For the same solution, \texttt{M.bounds} places the index of each coordinate between the label and three times the anchor index. The shorter declaration \texttt{fibers} alone specializes the relation too early and omits the coordinate estimate. The accompanying proof \texttt{Article.lean} combines the projections in the required order under the name \texttt{FixedQuery.Direct.article\_fibers}.
+
+\paragraph{Source boundary.}
+The hyperlinks above pin the original release \texttt{c8dc0188a1}. Its \href{https://github.com/WillyNilsson/one-entry-lean/blob/c8dc0188a1f7f4076a3ff04574313a0fc5071be5/lean/check.py}{check script} verifies the locked dependencies, builds the full import closure in a temporary directory, audits declarations, invokes a fresh kernel replay, then compares the result with the \href{https://github.com/WillyNilsson/one-entry-lean/blob/c8dc0188a1f7f4076a3ff04574313a0fc5071be5/lean/theorems.json}{registry}. The latter separates the 28 imported proof modules from the 92 local modules. The new short composition is checked separately against those unchanged sources. The journal's own replay and any human review are distinct from these checks.
+
+\begin{thebibliography}{9}
+\bibitem{fixed} W. Nilsson, \emph{Every fixed query is computable, but the theory needs two jumps}, \href{https://certxiv.org/abs/certxiv:2612.00110v6}{certXiv:2612.00110v6} (2026), Sections 5 and 6.
+\bibitem{sf} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Single-fold-Diophantine-representations-September-24-2026/paper.pdf}{\emph{Single-fold Diophantine representations}}, 24 September 2026. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/SingleFold/Main.lean}{Lean proof}, family 242, revision \texttt{d8a83e95}.
+\end{thebibliography}
+\end{document}

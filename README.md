@@ -1,6 +1,6 @@
 # One matrix entry can recognize any computably enumerable set over the range of i B^i
 
-[Article](one-entry.pdf) · [LaTeX](one-entry.tex) · [Lean declaration registry](lean/theorems.json) · [Fresh replay](lean/replay.txt) · [Upstream proof and licence](lean/vendor/README.md)
+[Revised article](one-entry-v2.pdf) · [Response](RESPONSE.md) · [Uniform fiber theorem](Article.lean) · [First edition](one-entry.pdf) · [LaTeX](one-entry-v2.tex) · [Lean declaration registry](lean/theorems.json) · [Fresh replay](lean/replay.txt) · [Upstream proof and licence](lean/vendor/README.md)
 
 Willy Nilsson directed this research. ChatGPT and Codex developed the mathematical argument, manuscript, formalization and checks. OpenAI supplied the [single-fold polynomial representation](lean/OAI/NumberTheory/SingleFold/Main.lean). This is a fixed release of the companion to [certXiv 2612.00110v6](https://certxiv.org/abs/certxiv:2612.00110v6). Active development continues in [OpenAIAnthropicMathExtensions](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/research/frontier/decision).
 
