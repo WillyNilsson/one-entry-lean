@@ -1,0 +1,548 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+  "upstream_root": "lean",
+  "upstream_toolchain": "leanprover/lean4:v4.34.1",
+  "upstream_mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "LICENSE": {
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "port_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/Binary.lean": {
+      "git_blob": "994187f083f2a17ba49af0a97ea6ef6e677ccf62",
+      "source_sha256": "f9cda86fedd7acaa9358eef984d623dc588122deaa89969bb8110556e4fa83a5",
+      "port_sha256": "a51ccdb672217b7e09246175bd1df2df07bf4ecf93b2356253915048c781b00e",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. -/\n"
+        ],
+        [
+          1,
+          1,
+          "import Mathlib.Data.Nat.Choose.Lucas\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/CounterBounds.lean": {
+      "git_blob": "a18af802929dd47e5738942e57f8c20b64343f0f",
+      "source_sha256": "e40e78982b8ac0d9de43e947cc20bd6e88626725d96b0e18739643193ec5c2d2",
+      "port_sha256": "5a51a6a9e4d58aa629fd2dc242abeee6dd320d84728f310adab97c733643570f",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          12,
+          13,
+          "      digit_pack (by rw [hB]; positivity) hg,if_pos ht] using hfg t ht\n"
+        ],
+        [
+          14,
+          15,
+          "      digit_pack (by rw [hB]; positivity) hg,if_neg ht]\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/CounterCompilation.lean": {
+      "git_blob": "0898ff93a59c0bfb1b6df88029f22fc20648d55c",
+      "source_sha256": "f82f482842fa5ee55b50c1e66b0ee3040c2749397dd080ff3977dd4a6273d678",
+      "port_sha256": "d3cbb947e7974395746c0e4ee2f7c05b017e3c03b485101c1edd5bb4a1c66c19",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          68,
+          70,
+          "  · simpa only [if_pos h] using arc_sf M q b\n  · simpa only [if_neg h] using (ScalarSF.const (α:=Input Q J) 0)\n"
+        ],
+        [
+          78,
+          80,
+          "    · simpa only [if_pos h,wit,decode,Function.comp_apply] using field_sf (Q:=Q) (J:=J) (.state q)\n    · simpa only [if_neg h] using (ScalarSF.const (α:=Input Q J) 0)\n"
+        ],
+        [
+          90,
+          92,
+          "    · simpa only [if_pos h,wit,decode,Function.comp_apply] using field_sf (Q:=Q) (J:=J) (.decBranch q)\n    · simpa only [if_neg h] using (ScalarSF.const (α:=Input Q J) 0)\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/CounterMachine.lean": {
+      "git_blob": "2c658de3bf61d6526f4f113bd6c80f74a1fe1df7",
+      "source_sha256": "9c266d20c6871427fcb4fd0bb8f5cc3a0c7c0c5980bb590dd98293483d8c5a2d",
+      "port_sha256": "238c9ad17a8dc5c443ed29713c5f0e7531681cf3174a4ecbb7b0257be36fd3b5",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          218,
+          220,
+          "  rw [digit_pack h.Bpos (fun _ _=>h.Bgt),if_pos ht] at he\n  simpa only [if_pos ht] using he.symm\n"
+        ],
+        [
+          315,
+          316,
+          "  simp only [Fintype.sum_prod_type,if_pos ht,h.arcs_sum_eq] at he\n"
+        ],
+        [
+          336,
+          337,
+          "  simpa only [selected,Fintype.sum_prod_type,if_pos ht,apply_ite (digit v.B) _,ite_apply,digit_zero] using he\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/CounterRecords.lean": {
+      "git_blob": "0dff9a286b67e6b3a145c83f73dfaa13649c5f4a",
+      "source_sha256": "d43a3f5d1c3afb9fac9f78f87565a3898bb760c64b6b0fe012a5e1c38d66b7b8",
+      "port_sha256": "c5b5787a95453926f062371e7e37cd90a3a6a4ee62f72b7c646bc535bc8149c2",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          18,
+          19,
+          "  rw [he,digit_pack hB hc,if_pos ht]\n"
+        ],
+        [
+          121,
+          122,
+          "  rw [he,digit_pack (by omega) hc,if_pos ht]\n"
+        ],
+        [
+          154,
+          155,
+          "    have hzero : digit v.B (arc M v p b) t=0 := by have hh:=h.arc_digit_le p b t; rw [hs p,if_neg hpq] at hh; omega\n"
+        ],
+        [
+          205,
+          206,
+          "  rw [digit_pack h.Bpos hc,if_pos ht,hz,Nat.sub_self,mul_zero] at hb'\n"
+        ],
+        [
+          270,
+          271,
+          "  rw [hs q,if_pos rfl] at hp\n"
+        ],
+        [
+          273,
+          274,
+          "  rw [hv.2.1 j,hv.2.2 j,if_pos rfl,add_zero] at hu\n"
+        ],
+        [
+          275,
+          276,
+          "  · simp only [if_pos hz]\n"
+        ],
+        [
+          280,
+          281,
+          "    simp only [if_neg hz]\n"
+        ],
+        [
+          295,
+          296,
+          "      rw [hs M.halt,if_pos rfl,if_neg (by omega)] at hd\n"
+        ],
+        [
+          317,
+          318,
+          "      · simp only [if_pos hz] at hc\n"
+        ],
+        [
+          328,
+          329,
+          "      · simp only [if_neg hz] at hc\n"
+        ],
+        [
+          350,
+          351,
+          "    rw [h.halt_digit _ ht,if_pos rfl] at hs\n"
+        ],
+        [
+          352,
+          353,
+          "    rw [if_neg (Ne.symm hh)] at hs\n"
+        ],
+        [
+          357,
+          358,
+          "    rw [h.halt_digit t ht',hh,if_pos rfl,if_neg (by omega)] at hs\n"
+        ],
+        [
+          383,
+          384,
+          "    rw [(h.decode t ht).1 q,if_neg hq] at hz hn\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/DescentMap.lean": {
+      "git_blob": "7842ca7b339a6d534d7415e0ba1116d8047be311",
+      "source_sha256": "765e6caf44e0d47c1b94f0d2681692c928de44c3357cbbef6a469c38aceb1cb0",
+      "port_sha256": "e81ee63ac113fd89be925a2b7cb9ed9fcbe8ec3d0f8013d7f4d954d166468750",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. Restores v4.33 conditional lemma names. -/\nimport Mathlib.Tactic.NormNum.Prime\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\n"
+        ],
+        [
+          152,
+          153,
+          "  simp only [classOf, dif_neg hx, dif_neg hy, dif_neg (mul_ne_zero hx hy)]\n"
+        ],
+        [
+          157,
+          158,
+          "  simp only [classOf, dif_neg hx, QuotientGroup.eq_one_iff, MonoidHom.mem_range,\n"
+        ],
+        [
+          184,
+          185,
+          "    simp only [classOf, dif_neg hu]\n"
+        ],
+        [
+          197,
+          198,
+          "  · simp only [classOf, dif_neg hx, dif_neg (inv_ne_zero hx)]\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/Duplication.lean": {
+      "git_blob": "cdd4ef98ab27660bdf232bd70cb4ca8c55b8b7d6",
+      "source_sha256": "81174e9555ce742ff1693dfb0ae0241d1acd2dcdebba37aa90e3d4f6c7834c8f",
+      "port_sha256": "3e7d74642f69d5108d4baa437c4504cb1d4a1c6bf2610a3fccde876050c08cd6",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. -/\nimport Mathlib.Data.Rat.Sqrt\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/EllipticCoordinates.lean": {
+      "git_blob": "ce553947b02f80681fc467e2450ef197f2abdf79",
+      "source_sha256": "6474b64beefb8291d7ce75aaa27814c9b4cdde0319a746c7cbe659824c208a14",
+      "port_sha256": "4eaf770a6cb3de4613137b7f8e65df4297be91545a473556a2d28850c82736b8",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses dif_pos and dif_neg. -/\n"
+        ],
+        [
+          42,
+          43,
+          "    simp only [Code.toPoint,dif_pos hf,encode,hx]\n"
+        ],
+        [
+          45,
+          46,
+          "    simp only [Code.toPoint,dif_neg hf,encode,←RationalCode.eq_encode hc.1,←RationalCode.eq_encode hc.2.1]\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/EllipticGrowth.lean": {
+      "git_blob": "80c88d0ad514e1715b155d936105e3f7c24ce214",
+      "source_sha256": "8f19cbd81756ff0e2acc21a96e72204a8fa91d34373695702e53d82fdf54a9b3",
+      "port_sha256": "acd18e027e3edebf5dc5ac496bf70e052f9d4dd462a044457c0140c1fb157466",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          434,
+          435,
+          "  simpa only [Code.decode,dif_pos ha,dif_pos hb] using he\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/EllipticHeight.lean": {
+      "git_blob": "c4df681d63620732cb70eb6a4ef83772cf3f750d",
+      "source_sha256": "b56be30680c15a861890765af99b9c4977ae01bd692f443e692426cd7a97809f",
+      "port_sha256": "b9eb5902c606bbe3ac29f5bd1c8034542c5dca485ce3c617f68de7fc80f108f0",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. -/\n"
+        ],
+        [
+          1,
+          1,
+          "import Mathlib.NumberTheory.Height.NumberField\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/FiniteGeneration.lean": {
+      "git_blob": "2a265c0693e81e74540c202d455eb599df4982fb",
+      "source_sha256": "ef8422be2d274fade1ce8c2a2ad7f92b8802564792d9267a368b507999bc34c4",
+      "port_sha256": "4635900d03819916db49043d4a00ca33b328538398fcdf64f602c83e17c3f49b",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. -/\n"
+        ],
+        [
+          1,
+          1,
+          "import Mathlib.GroupTheory.FiniteAbelian.Basic\nimport Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas\nimport Mathlib.Algebra.Module.LinearMap.Index\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/FunctionalCompiler.lean": {
+      "git_blob": "4575b0620f35f2006a7bef24ca4beeca0730f20b",
+      "source_sha256": "710b552d2fa90c1d7fd1d8ed83a0c3fbf50efa6f2e17d2755221331e5652abf8",
+      "port_sha256": "f0fefef81d5e526033c053172598e74fab46a6a9361310df1c29536675c0f008",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          77,
+          78,
+          "  rw [Code.decode,dif_pos (encode_valid P),encode_toPoint]\n"
+        ],
+        [
+          89,
+          90,
+          "    rw [Code.decode,dif_pos hv,Code.encode_toPoint,tuple_from]\n"
+        ],
+        [
+          91,
+          92,
+          "    rw [Code.decode,dif_neg hv]\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/HeightGrowth.lean": {
+      "git_blob": "194c2d943f21da95ab23473114d3c450d4859d78",
+      "source_sha256": "c1d59ac85a6ff9f0e6807417dc5ca1064faf2b350159c5048b8abda4a771757d",
+      "port_sha256": "c1d59ac85a6ff9f0e6807417dc5ca1064faf2b350159c5048b8abda4a771757d",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/LocalDescent.lean": {
+      "git_blob": "8026ec66a0c18fd04c6b6104e7d1d3653a0aa58e",
+      "source_sha256": "e09267921fc7ca011cc8f61a768fbb5a951a0ba3e8afd66b4d8feee277bdaa77",
+      "port_sha256": "e09267921fc7ca011cc8f61a768fbb5a951a0ba3e8afd66b4d8feee277bdaa77",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/MacroMachine.lean": {
+      "git_blob": "48cf1be94d6dce289a6270d706c63017805b5651",
+      "source_sha256": "077b20bfa13ce6db95ac3c62c69f6cc0ae5621cefaa94f36e5fd7fa403aa0460",
+      "port_sha256": "95af68ef2eb386945b96f6b5e20a9fc3fe671a8bf0195afe8cb9562d6380e171",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          195,
+          196,
+          "      rw [if_neg (by omega),hs]\n"
+        ],
+        [
+          250,
+          251,
+          "        simp only [compileInstr,hm,Fin.val_castSucc]; rw [if_pos (by omega),hs])\n"
+        ],
+        [
+          280,
+          281,
+          "    · simp only [he,if_pos] at h1\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/Main.lean": {
+      "git_blob": "706b01d4275ccd203bcccae6623dc18d32f6370b",
+      "source_sha256": "ae4c93ba2a67225c9ffb640f9291de84e9b382d815e27fe46fb539f1d3412b31",
+      "port_sha256": "ae4c93ba2a67225c9ffb640f9291de84e9b382d815e27fe46fb539f1d3412b31",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/Model.lean": {
+      "git_blob": "70534395d08f3e91a992f68e92b0d2fb6078b7c0",
+      "source_sha256": "e603583c55bb90f3db90b67f927df8fa0493a21f9812b5e042f9f58625a6ef51",
+      "port_sha256": "98d177ac44d934265afdfea078d0045b4e4331b4f557ab9d6367dd3e1ecc32eb",
+      "edits": [
+        [
+          0,
+          1,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. -/\nimport Mathlib.NumberTheory.Dioph\nimport Mathlib.Computability.TuringMachine.ToPartrec\nimport Mathlib.NumberTheory.Height.EllipticCurve\nimport Mathlib.NumberTheory.Height.Northcott\nimport Mathlib.Tactic.LinearCombination\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Positivity\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.Ring\nimport Mathlib.Tactic.NormNum\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/Packed.lean": {
+      "git_blob": "06dcb72772ff56411449f0b6faba3185d07ac81e",
+      "source_sha256": "83b70f9f0dad72455bf052f9cb1d7c32e5309b2c61ad829502715b18471f8f33",
+      "port_sha256": "e8d16cf8694a10d7dc21510a9ff5ca09436f2b9d072d7f2effb9ab91e2c9e8a1",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          162,
+          163,
+          "    rwa [digit_pack hpos (fun _ _=>hc),if_pos ht] at hh\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/Pell.lean": {
+      "git_blob": "f1a28229271fddf24fc51332721db22bae2ce3bf",
+      "source_sha256": "51c20fe707b619a24c7f789f08398fdfd75e6dbc24c2249104fd47b43da56c97",
+      "port_sha256": "51c20fe707b619a24c7f789f08398fdfd75e6dbc24c2249104fd47b43da56c97",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/PolynomialCompiler.lean": {
+      "git_blob": "4835027c3003cdaf43890175216f91dd0bd8e911",
+      "source_sha256": "665b75e48c6a891972515fcb60333721ab2794033f53df60070d62a43845f359",
+      "port_sha256": "665b75e48c6a891972515fcb60333721ab2794033f53df60070d62a43845f359",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/Power.lean": {
+      "git_blob": "f3db4cffa7b70c3f0885aca8e92eb9998fcbf6d1",
+      "source_sha256": "1f323660cdfd9774c331ddaf79aa98d34ad729a96ea12eb6f2af798441b12812",
+      "port_sha256": "017aade3e745ef0689c01b0fb0dcc6e24290e97c4cc7624583bbadebd06bfd2f",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          138,
+          139,
+          "  simpa only [px,py,dif_pos hba,dif_pos hua] using And.intro ha.1 (And.intro ha.2 hh)\n"
+        ],
+        [
+          148,
+          149,
+          "  simp only [py,dif_pos hua,dif_pos hba] at hdiv hr\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/QuadraticHeight.lean": {
+      "git_blob": "2703798f3138cf6a55fbfd1db8b96669248963d1",
+      "source_sha256": "7cfc8506cd7b457d8cb1080607580bdf4c030b0447fbe07065918431718ac47b",
+      "port_sha256": "7cfc8506cd7b457d8cb1080607580bdf4c030b0447fbe07065918431718ac47b",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/Rank.lean": {
+      "git_blob": "477750621c756042b2789a778b417d92a837606c",
+      "source_sha256": "305244298c789c71467a722de7e99898e50dfe0afa18a2ca0e04b918c1330c09",
+      "port_sha256": "305244298c789c71467a722de7e99898e50dfe0afa18a2ca0e04b918c1330c09",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/RationalCodes.lean": {
+      "git_blob": "e3d4619ae7ce1067e7eac90a9458a3d903371f92",
+      "source_sha256": "9b122762cece9653dc8f55014d1ee2718edfc8982be1fcd11c8512d0e3c41f22",
+      "port_sha256": "9b122762cece9653dc8f55014d1ee2718edfc8982be1fcd11c8512d0e3c41f22",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/RecursiveEnumeration.lean": {
+      "git_blob": "78367085dc0c781a4ea7c3915ab77a09e7dc663d",
+      "source_sha256": "bfd2b03e7b3d68fa63c8e690804402acee8d9b2529c337eec2471d44a4e816f5",
+      "port_sha256": "bfd2b03e7b3d68fa63c8e690804402acee8d9b2529c337eec2471d44a4e816f5",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/SquareSupport.lean": {
+      "git_blob": "977344efa72b5107e06131c83b7e6ee48e97710b",
+      "source_sha256": "54f4f62c92baff08c19c210897320168451e2f33dc3a3d0988763d93ffe07d82",
+      "port_sha256": "5c41687558b354fc86aab6a1acaf55543ee739df3dd53671c362e3cc0503c644",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Uses explicit Mathlib imports. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          1,
+          1,
+          "import Mathlib.Data.Nat.Squarefree\n"
+        ],
+        [
+          102,
+          103,
+          "    simp only [alphaVal_some, sub_zero, adjusted, if_neg hx]\n"
+        ],
+        [
+          126,
+          127,
+          "    simp only [alphaVal_some, adjusted, if_neg hx5']\n"
+        ]
+      ]
+    },
+    "OAI/NumberTheory/SingleFold/Torsion.lean": {
+      "git_blob": "0db39844224a60e2035405b2d86317603e942cb8",
+      "source_sha256": "d05cc841e313e0be248a970b66eefd12f0ffe39641a1fffad0dad44c12ce7f5b",
+      "port_sha256": "d05cc841e313e0be248a970b66eefd12f0ffe39641a1fffad0dad44c12ce7f5b",
+      "edits": []
+    },
+    "OAI/NumberTheory/SingleFold/TuringSimulation.lean": {
+      "git_blob": "9613333f7a3e0aa3b83d40d34748936534173702",
+      "source_sha256": "1ac0a07ee6fa96e439624099270e3892055332cdb7bb8ea2062d191775e88a58",
+      "port_sha256": "420229eff47a4f0f63a5ba311d686ca10fa622484ae7a800c9d1a21fc5edd138",
+      "edits": [
+        [
+          0,
+          0,
+          "/- Adapted from openai/math (Apache-2.0) for Lean v4.33.1. Restores v4.33 conditional lemma names. -/\n"
+        ],
+        [
+          123,
+          124,
+          "      · rw [if_pos hd] at hp\n"
+        ],
+        [
+          128,
+          129,
+          "        simp only [Macro.next,program,hd,if_pos]\n"
+        ],
+        [
+          130,
+          131,
+          "      · rw [if_neg hd] at hp\n"
+        ],
+        [
+          221,
+          222,
+          "        if_neg (Nat.ne_of_gt (digit_pos s))]\n"
+        ],
+        [
+          238,
+          239,
+          "      rw [Function.update_self,if_pos rfl]\n"
+        ],
+        [
+          243,
+          244,
+          "        rw [hx,if_neg ha]; rfl\n"
+        ]
+      ]
+    }
+  }
+}
