@@ -2,6 +2,7 @@
   "files": {
     "FixedQuery/Adaptive.lean": "df51cf60a6fef44e17a5b07a328ba24058397a7c54cdeae2f5750786f4d4386f",
     "FixedQuery/Anchor.lean": "116f2bf0aae3922b5c5b5f96a699854af46e73c8eae64133f82ddb666521c0a5",
+    "FixedQuery/Article.lean": "03c97abefefb0441c3886b5d9dc65546617260dd0e8f075258bb557aa19486e8",
     "FixedQuery/Asymptotic.lean": "9ff81629f6437b287950718f2b0ff3e7f9c2a589b45c486f4438e026e01a2278",
     "FixedQuery/Board.lean": "8d84a8930ffec23de1463981a672baa5886ee2eb01929e4f36024eef0c199be6",
     "FixedQuery/Circuit.lean": "1c7c4554b7303b57d59fa458b2eeb195a723081b07891c8e6efa120c6e2f64d3",
@@ -25,14 +26,22 @@
     "FixedQuery/DirectValid.lean": "0d1ae8887c154b968667030c7cf17e86201167d56d4fb986123f4726171168ca",
     "FixedQuery/Drift.lean": "5d08786f531c9eb82527cc30006660d59ed9e7bb9563dcff56c4a03f04cb9e7b",
     "FixedQuery/DriftSyntax.lean": "61d1a753323d2ca8dd8455f721bcca3dad6ecaf5eb5c3d20bce6b59773939fae",
+    "FixedQuery/Eliminate.lean": "31b3d81f1299d502f7fb505ceadfed119cc7a2ff9429ec37ec1179c6e30e885f",
+    "FixedQuery/EliminateJump.lean": "99e960b20fc879bac4758186d3aa378cf1f69f662f700fb742a9f3ad8b695902",
+    "FixedQuery/EliminateSubst.lean": "2d2e735b8fde8e3d18023e6f73275c95fc34b69431057417eb3f589d156619fd",
+    "FixedQuery/EliminateSyntax.lean": "9e7705bfc56e1207d5e3becefdc8de72b9620c3ead03bf3ebdabc1518009cc9d",
     "FixedQuery/Emission.lean": "28f3c64468081560189c383539c8779861811ba14220b154df1f9d7d3d81f55b",
     "FixedQuery/EvalRows.lean": "768b5e27d654441ede3bbb0e74e74c4d686f1386b96316e61a1bb5692b747c78",
     "FixedQuery/Events.lean": "1abafa9c6d5494aa582207fd7b9acf2b05dd3eb7373ea285dee33f9ede52e2d2",
     "FixedQuery/Family.lean": "38478680f43cb0ab9b91d85cc4dddbc1257d199efa7c4bf6e7febcd85a1219ce",
     "FixedQuery/First.lean": "8eaccc3bd2933e6aa2cd970293fd12e84e7695f1f5c26aeebc9902b56e936851",
+    "FixedQuery/FixedDecider.lean": "073adb9972f74d3390267c2125c842357eb7134bca87d8a974ec29ace453e0d3",
+    "FixedQuery/Flatten.lean": "e1b4a9ed1b59d503afe673b0d4e873316ecf8f17a149c5feaf0a732e9bd5eab5",
+    "FixedQuery/FreeIndex.lean": "696691fda63e8f9a225dc1dc3f17bacfe0915b6801344aa109b7b2e6b623135a",
     "FixedQuery/Gates.lean": "56d3adeb7a482d0fdb5e211cf43027dff36ba4ab41619b188b33cd8acfd40ee5",
     "FixedQuery/GeneralDrift.lean": "2c5b69f5496596cfe06a5ca0a2c807f65b3610fefa66cdcc010a97fa058554a7",
     "FixedQuery/Half.lean": "8c8a5612a0601f7a3517078f85296dbe963609ee665d396a08635c209a142114",
+    "FixedQuery/IndexForm.lean": "e7499b114b68626c17e6fb469269951c020b092e25f9792a32593da68425a232",
     "FixedQuery/Indexed.lean": "9e0abad462f24ab18599a80a546c5717932e58b68567c4daf0a3870222872f1b",
     "FixedQuery/Interface.lean": "3d1fc517ffe2e4794370441c660a3438b73e4013761c84423ac5950954b5b1b1",
     "FixedQuery/Inverse.lean": "e384ac5f71685346d3e218fdd7596050005f51f4197f9d71402722eff7052476",
@@ -66,7 +75,9 @@
     "FixedQuery/OneSupport.lean": "1c1634de542974d3986e140789e62906d232a5f94469f74f4da1d6cef2f19964",
     "FixedQuery/PolynomialDrift.lean": "de2c7d4ed568e98eeb4b4acfeecf8c0606bc59426ff4e44229344e915817b3ba",
     "FixedQuery/Raw.lean": "ad1412017d067caa5808fd00bdcb1ec167bf434da5932d6456625512987a0d2f",
+    "FixedQuery/Reach.lean": "36984cda06256c00921bf151b7af1c81f551477adaa50000f900b8f6a30c96ad",
     "FixedQuery/Refinement.lean": "7915b20a25c60bea70695104c488eced72c0335f674b56004d9b27a86cbe3486",
+    "FixedQuery/Residue.lean": "73f73e4ec3e8a7056632fe8c093f0606fee6e4b984c4c797bceb30830ae9a1e0",
     "FixedQuery/Revision.lean": "b7228c96c8796414ff8b206b0fbb6ead76e7886b204de624e0c88a8aeff824c9",
     "FixedQuery/Rows.lean": "c8eb4f8afa53bd3fbe26db45ecc9fb10ab8615c5c2ef101e9d1ca263b0ee54f3",
     "FixedQuery/Runs.lean": "4abcdfa2e66fb219aadbbb3dc7d85c8d1bd94c479b8ae730645a92ca67b0c660",
@@ -74,10 +85,18 @@
     "FixedQuery/SecondLower.lean": "5542fa09e8c49ac303802d6a86819f913e690046f785d1d16b0cadbb75ad4054",
     "FixedQuery/SecondOne.lean": "52bc4551104495652a395f0985db0aae4b7701d6b6017e7b4e514466386e9e71",
     "FixedQuery/SecondUpper.lean": "4f2c216702d6c90ebcf06e6fca1af148a9ead52af87caf0b1dd44a281ede9db5",
+    "FixedQuery/Separation.lean": "bf1e65f2e3032b39d138f7e669e60a89ff36ad2502cccc939917c3a59166a295",
+    "FixedQuery/SeparationAtom.lean": "1ca07279d6d2e1197ccb2ace85709509412d0623a77727b5c6053d1ffae4c5a3",
+    "FixedQuery/SeparationCut.lean": "688dac049885404d95d00ba5bf6a8420e60113ea74a632b510e0adaf655437ef",
+    "FixedQuery/SeparationPositive.lean": "a7f11af365ac8c086cfb4b4728f46caf3058c5965180869f0f3b0a6ab66b7228",
     "FixedQuery/Single.lean": "49c3a5637ee8ecd37cee1767a870e311c8dd494e15cfe5addb0ab13668c7d68c",
     "FixedQuery/Slots.lean": "73a83709202413b3fa5a4bd56e89cec36bef84e3fda8ab4143c0fc198d7b00a0",
     "FixedQuery/Spectrum.lean": "1e64d88c521d4671d44a1176f1b576ad966adcf3abe900fd26f2a22731af95d8",
     "FixedQuery/Square.lean": "22646cacdcd8ac5ba4546b290398d1dbe5910a9a06a0d95bcfccb6f72bf797b5",
+    "FixedQuery/Suffix.lean": "ca2076ebcaa07b56b1d8c554bf2e4e917afc9fcd51fe6cfe1dd0f030c8a76266",
+    "FixedQuery/SuffixAtoms.lean": "1af530f7022633bddf60c24c5d08521cd75c365fb398eea193161cf18a434b88",
+    "FixedQuery/SuffixEx.lean": "fb8f8c79277c94b53f9499e325187a230449ac1982984d9f5b832c8992391d48",
+    "FixedQuery/SuffixWord.lean": "d0c63a0af6688e4a448534ae7714e1013eaf6a746c159e14150eff567f74140a",
     "FixedQuery/Synthesis.lean": "f146190e5da10e0c4c4c1b8825d6483e0a8d9866b9e1ab4242330d73b2918a6b",
     "FixedQuery/Table.lean": "b8f8f7cf425267c4317415179dd1c47fe57d8f2bde46c41d290d72ad53e6420b",
     "FixedQuery/Tag.lean": "20a1a0200c3fd9d9601a4f311a49233bccb9f606d7f1df280fb0f6e17a9d438f",
@@ -86,6 +105,7 @@
     "FixedQuery/TapeCost.lean": "7561d3eefea8ec6f9bc7e53c5570955f90a0d4226db01c12cc17abb71bfcbb9b",
     "FixedQuery/Three.lean": "f0c78ee9dba4d3a15fd918c8bfc16d968463dcb1ce1ba27ab6358082f4b78311",
     "FixedQuery/ThreeFO.lean": "9b09ee2dad43beb744c5a218338d795e7628b7025134d0ee34f1f0aff3f8b81b",
+    "FixedQuery/ToPoints.lean": "f3bd4ee85c81cf916e8d650b845c3b59557c05a1ec5753806d36a22d72052203",
     "FixedQuery/Tuple.lean": "3fd57f5ca9d04dcc4bf5401d77bd9a724284ae299921c1d6bdfb6ad3cc9050cf",
     "FixedQuery/TupleSearch.lean": "6844adea619fd5e85ef0601f9cdfb638a4cd546af7f12b51c93c0689f6999758",
     "FixedQuery/Uniform.lean": "5af60cfbe0200cd394c14457653b9d52353a1fa5a742c6017930c7bda86a565a",
@@ -120,7 +140,7 @@
     "OAI/NumberTheory/SingleFold/SquareSupport.lean": "5c41687558b354fc86aab6a1acaf55543ee739df3dd53671c362e3cc0503c644",
     "OAI/NumberTheory/SingleFold/Torsion.lean": "d05cc841e313e0be248a970b66eefd12f0ffe39641a1fffad0dad44c12ce7f5b",
     "OAI/NumberTheory/SingleFold/TuringSimulation.lean": "420229eff47a4f0f63a5ba311d686ca10fa622484ae7a800c9d1a21fc5edd138",
-    "FixedQuery.lean": "4639acf615261a24ccc667dc3534f3a00e48dd3aaeafb23b454065d1c2f68f44",
+    "FixedQuery.lean": "3997bc8699c26ef8e22c65ede08745de5c24d222d2ce9972b381e8bbbbe69908",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
     "lakefile.toml": "d73096f0d0bb1df960ede76dfd103c087176b93bee8e0ed564a00d9d05a15f6c",
     "lake-manifest.json": "511b07edb95f5a1366e393b701ea6dae283cbdfcfe8e935d369dbd59e8180cb2",
@@ -130,9 +150,9 @@
     "vendor/manifest.json": "dba305015ac2ea91e3fb8a8412b503a0255dd9a3b53a882d55480f981e2ab5bd",
     "vendor/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "modules": 92,
+  "modules": 112,
   "vendor_modules": 28,
-  "public_rows": 1435,
+  "public_rows": 1491,
   "vendor_rows": 630,
   "replay": "leanchecker --fresh -v FixedQuery",
   "theorems": [
@@ -812,6 +832,16 @@
       "module": "FixedQuery.Anchor",
       "name": "FixedQuery.Anchor.wires_shift",
       "statement": "∀ {h : ℕ} (k : ℕ) (c : Fin (h + 2) → ℕ),\n  FixedQuery.Anchor.wires (FixedQuery.Anchor.shift k c) = FixedQuery.Anchor.wires c"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Article",
+      "name": "FixedQuery.Direct.article_fibers",
+      "statement": "∃ n a,\n  ∀ (S : Set (Fin 2 → ℕ)),\n    (REPred fun x => x ∈ S) →\n      ∀ (B : ℕ),\n        1 < B →\n          ∃ m A s d f,\n            FixedQuery.Direct.SingleEntry a A s ∧\n              Computable d ∧\n                Partrec₂ f ∧\n                  (∀ (z t : ℕ), (f z t).Dom ↔ FixedQuery.Wiring.pair z t ∈ S) ∧\n                    (∀ (z t : ℕ) (x : FixedQuery.Raw.Vec n),\n                        x ∈ f z t ↔ FixedQuery.Direct.Solves B A s z x ∧ d x = t) ∧\n                      ∀ (z : ℕ) (x : FixedQuery.Raw.Vec n),\n                        FixedQuery.Direct.Solves B A s z x →\n                          ∀ (i : Fin n), ∃ k ≥ d x, x i = k * B ^ k"
     },
     {
       "axioms": [
@@ -2384,6 +2414,209 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Eliminate",
+      "name": "FixedQuery.Eliminate.Form.sat_eliminate",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ)\n  (p : FixedQuery.Eliminate.Form S U (Option A) I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν p.eliminate ↔\n    ∃ y, FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Eliminate",
+      "name": "FixedQuery.Eliminate.Form.search_complete",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (q y : ℕ)\n  (r p : FixedQuery.Eliminate.Form S U (Option A) I),\n  FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p →\n    r.period ∣ q →\n      ¬(FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y - ↑q) ρ) ν r ↔\n            FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν r) →\n        FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.search q r p)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Eliminate",
+      "name": "FixedQuery.Eliminate.Form.search_sound",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (q : ℕ)\n  (r p : FixedQuery.Eliminate.Form S U (Option A) I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.search q r p) →\n    ∃ y, FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Eliminate",
+      "name": "FixedQuery.Eliminate.Query.sat_compile",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ)\n  (p : FixedQuery.Eliminate.Query S U A I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν p.compile ↔ FixedQuery.Eliminate.Query.sat f g ρ ν p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.candidate_complete",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ)\n  (t : FixedQuery.Eliminate.Term S (Option A) I) (p : FixedQuery.Eliminate.Form S U (Option A) I)\n  (y : ℕ),\n  t.coeff ≠ 0 →\n    FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p →\n      FixedQuery.Eliminate.Form.sat f g ρ ν\n        (FixedQuery.Eliminate.Form.candidate t p\n          (FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push (↑y) ρ) ν t))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.candidate_sound",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ)\n  (t : FixedQuery.Eliminate.Term S (Option A) I) (p : FixedQuery.Eliminate.Form S U (Option A) I)\n  (k : ℤ),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.candidate t p k) →\n    ∃ y, FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.near_complete",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (q y : ℕ)\n  (t : FixedQuery.Eliminate.Term S (Option A) I) (p : FixedQuery.Eliminate.Form S U (Option A) I),\n  FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p →\n    ¬(0 ≤ FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push (↑y - ↑q) ρ) ν t ↔\n          0 ≤ FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push (↑y) ρ) ν t) →\n      FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.near q t p)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.near_sound",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (q : ℕ)\n  (t : FixedQuery.Eliminate.Term S (Option A) I) (p : FixedQuery.Eliminate.Form S U (Option A) I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.near q t p) →\n    ∃ y, FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.period_pos",
+      "statement": "∀ {S U A I : Type} (p : FixedQuery.Eliminate.Form S U A I), 0 < p.period"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.sat_disj",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ)\n  (p r : FixedQuery.Eliminate.Form S U A I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (p.disj r) ↔\n    FixedQuery.Eliminate.Form.sat f g ρ ν p ∨ FixedQuery.Eliminate.Form.sat f g ρ ν r"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.sat_upto",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ)\n  (p : ℕ → FixedQuery.Eliminate.Form S U A I) (k : ℕ),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.upto p k) ↔\n    ∃ i ≤ k, FixedQuery.Eliminate.Form.sat f g ρ ν (p i)"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateJump",
+      "name": "FixedQuery.Eliminate.Form.shifted",
+      "statement": "∀ {S A I : Type} (f : S → ℕ → ℤ) (ρ : A → ℤ) (ν : I → ℕ) (q y : ℕ)\n  (t : FixedQuery.Eliminate.Term S (Option A) I),\n  FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push (↑y - ↑q) ρ) ν t =\n    FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push (↑y) ρ) ν t - t.coeff * ↑q"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Form.sat_clear",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (d : ℕ) (hd : 0 < d)\n  (N : FixedQuery.Eliminate.Term S A I) {y : ℤ},\n  FixedQuery.Eliminate.Term.eval f ρ ν N = ↑d * y →\n    ∀ (p : FixedQuery.Eliminate.Form S U (Option A) I),\n      FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.clear d hd N p) ↔\n        FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push y ρ) ν p"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Form.sat_ren",
+      "statement": "∀ {S U A I J : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : J → ℕ) (r : I → J)\n  (p : FixedQuery.Eliminate.Form S U A I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.ren r p) ↔\n    FixedQuery.Eliminate.Form.sat f g ρ (ν ∘ r) p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Form.sat_tryAt",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (d : ℕ) (hd : 0 < d)\n  (N : FixedQuery.Eliminate.Term S A I) (p : FixedQuery.Eliminate.Form S U (Option A) I),\n  FixedQuery.Eliminate.Form.sat f g ρ ν (FixedQuery.Eliminate.Form.tryAt d hd N p) ↔\n    ∃ y,\n      FixedQuery.Eliminate.Term.eval f ρ ν N = ↑d * ↑y ∧\n        FixedQuery.Eliminate.Form.sat f g (FixedQuery.Eliminate.push (↑y) ρ) ν p"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Form.sat_up",
+      "statement": "∀ {S U A I : Type} (f : S → ℕ → ℤ) (g : U → ℕ → Prop) (ρ : A → ℤ) (ν : I → ℕ) (k : ℕ)\n  (p : FixedQuery.Eliminate.Form S U A I),\n  FixedQuery.Eliminate.Form.sat f g ρ (FixedQuery.Eliminate.push k ν)\n      (FixedQuery.Eliminate.Form.ren some p) ↔\n    FixedQuery.Eliminate.Form.sat f g ρ ν p"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Term.eval_clear",
+      "statement": "∀ {S A I : Type} (f : S → ℕ → ℤ) (ρ : A → ℤ) (ν : I → ℕ) (d : ℕ)\n  (N : FixedQuery.Eliminate.Term S A I) {y : ℤ},\n  FixedQuery.Eliminate.Term.eval f ρ ν N = ↑d * y →\n    ∀ (t : FixedQuery.Eliminate.Term S (Option A) I),\n      FixedQuery.Eliminate.Term.eval f ρ ν (FixedQuery.Eliminate.Term.clear d N t) =\n        ↑d * FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push y ρ) ν t"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Term.eval_ren",
+      "statement": "∀ {S A I J : Type} (f : S → ℕ → ℤ) (ρ : A → ℤ) (ν : J → ℕ) (r : I → J)\n  (t : FixedQuery.Eliminate.Term S A I),\n  FixedQuery.Eliminate.Term.eval f ρ ν (FixedQuery.Eliminate.Term.ren r t) =\n    FixedQuery.Eliminate.Term.eval f ρ (ν ∘ r) t"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Term.eval_up",
+      "statement": "∀ {S A I : Type} (f : S → ℕ → ℤ) (ρ : A → ℤ) (ν : I → ℕ) (k : ℕ)\n  (t : FixedQuery.Eliminate.Term S A I),\n  FixedQuery.Eliminate.Term.eval f ρ (FixedQuery.Eliminate.push k ν)\n      (FixedQuery.Eliminate.Term.ren some t) =\n    FixedQuery.Eliminate.Term.eval f ρ ν t"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "module": "FixedQuery.EliminateSubst",
+      "name": "FixedQuery.Eliminate.Term.split",
+      "statement": "∀ {S A I : Type} (f : S → ℕ → ℤ) (ρ : A → ℤ) (ν : I → ℕ) (y : ℤ)\n  (t : FixedQuery.Eliminate.Term S (Option A) I),\n  FixedQuery.Eliminate.Term.eval f (FixedQuery.Eliminate.push y ρ) ν t =\n    t.coeff * y + FixedQuery.Eliminate.Term.eval f ρ ν t.rest"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.EliminateSyntax",
+      "name": "FixedQuery.Eliminate.Form.brecOn.eq",
+      "statement": "∀ {S U A : Type} {motive : (a : Type) → FixedQuery.Eliminate.Form S U A a → Sort u} {a : Type}\n  (t : FixedQuery.Eliminate.Form S U A a)\n  (F_1 :\n    (a : Type) →\n      (t : FixedQuery.Eliminate.Form S U A a) → FixedQuery.Eliminate.Form.below t → motive a t),\n  FixedQuery.Eliminate.Form.brecOn t F_1 = F_1 a t (FixedQuery.Eliminate.Form.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.EliminateSyntax",
+      "name": "FixedQuery.Eliminate.Query.brecOn.eq",
+      "statement": "∀ {S U : Type} {motive : (a a_1 : Type) → FixedQuery.Eliminate.Query S U a a_1 → Sort u}\n  {a a_1 : Type} (t : FixedQuery.Eliminate.Query S U a a_1)\n  (F_1 :\n    (a a_2 : Type) →\n      (t : FixedQuery.Eliminate.Query S U a a_2) →\n        FixedQuery.Eliminate.Query.below t → motive a a_2 t),\n  FixedQuery.Eliminate.Query.brecOn t F_1 =\n    F_1 a a_1 t (FixedQuery.Eliminate.Query.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [],
+      "module": "FixedQuery.EliminateSyntax",
+      "name": "FixedQuery.Eliminate.Term.brecOn.eq",
+      "statement": "∀ {S A I : Type} {motive : FixedQuery.Eliminate.Term S A I → Sort u}\n  (t : FixedQuery.Eliminate.Term S A I)\n  (F_1 : (t : FixedQuery.Eliminate.Term S A I) → FixedQuery.Eliminate.Term.below t → motive t),\n  FixedQuery.Eliminate.Term.brecOn t F_1 = F_1 t (FixedQuery.Eliminate.Term.brecOn.go t F_1).2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.Emission",
       "name": "FixedQuery.Emission.advance_computable",
       "statement": "∀ {f : ℕ → ℕ}, Computable f → Computable (FixedQuery.First.advance f)"
@@ -3000,6 +3233,66 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.FixedDecider",
+      "name": "FixedQuery.Front.every_fixed_query",
+      "statement": "∀ (B : ℕ),\n  2 ≤ B →\n    ∀ {n : ℕ} (p : FixedQuery.Eliminate.Query Unit Empty (Fin n) Empty),\n      ComputablePred fun x =>\n        FixedQuery.Eliminate.Query.sat (fun x i => ↑(i * B ^ i)) Empty.elim (fun a => ↑(x a))\n          Empty.elim p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.FixedDecider",
+      "name": "FixedQuery.Front.fixed_query",
+      "statement": "∀ {X A U : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  2 ≤ B →\n    (∀ (a : U), ComputablePred (g a)) →\n      (∀ (a : A), Computable fun x => u x a) →\n        ∀ (p : FixedQuery.Eliminate.Query Unit U A Empty),\n          ComputablePred fun x =>\n            FixedQuery.Eliminate.Query.sat (FixedQuery.Front.seq B) g (fun a => ↑(u x a)) Empty.elim\n              p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Flatten",
+      "name": "FixedQuery.Eliminate.Term.flatten",
+      "statement": "∀ {X A I : Type} [inst : Primcodable X] (t : FixedQuery.Eliminate.Term Unit A I) (B : ℕ)\n  {u : X → A → ℕ},\n  (∀ (a : A), Computable fun x => u x a) →\n    ∃ k a v l r,\n      Computable l ∧\n        Computable r ∧\n          ∀ (x : X) (ν : I → ℕ),\n            FixedQuery.Eliminate.Term.eval (fun x n => ↑(n * B ^ n)) (fun i => ↑(u x i)) ν t =\n              ↑(l x) - ↑(r x) + FixedQuery.Table.linear B a (ν ∘ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Flatten",
+      "name": "FixedQuery.Eliminate.Term.flatten_of_difference",
+      "statement": "∀ {X A I : Type} [inst : Primcodable X] (t : FixedQuery.Eliminate.Term Unit A I) (B : ℕ)\n  {u : X → A → ℤ},\n  (∀ (a : A), ∃ l r, Computable l ∧ Computable r ∧ ∀ (x : X), u x a = ↑(l x) - ↑(r x)) →\n    ∃ k a v l r,\n      Computable l ∧\n        Computable r ∧\n          ∀ (x : X) (ν : I → ℕ),\n            FixedQuery.Eliminate.Term.eval (fun x n => ↑(n * B ^ n)) (u x) ν t =\n              ↑(l x) - ↑(r x) + FixedQuery.Table.linear B a (ν ∘ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Flatten",
+      "name": "FixedQuery.Eliminate.Term.flatten_signed",
+      "statement": "∀ {X A I : Type} [inst : Primcodable X] (t : FixedQuery.Eliminate.Term Unit A I) (B : ℕ)\n  {u w : X → A → ℕ},\n  (∀ (a : A), Computable fun x => u x a) →\n    (∀ (a : A), Computable fun x => w x a) →\n      ∃ k a v l r,\n        Computable l ∧\n          Computable r ∧\n            ∀ (x : X) (ν : I → ℕ),\n              FixedQuery.Eliminate.Term.eval (fun x n => ↑(n * B ^ n))\n                  (fun i => ↑(u x i) - ↑(w x i)) ν t =\n                ↑(l x) - ↑(r x) + FixedQuery.Table.linear B a (ν ∘ v)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.FreeIndex",
+      "name": "FixedQuery.Front.fixed_open",
+      "statement": "∀ {X A U I : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} {v : X → I → ℕ}\n  (b : X),\n  2 ≤ B →\n    (∀ (a : U), ComputablePred (g a)) →\n      (∀ (a : A), Computable fun x => u x a) →\n        (∀ (i : I), Computable fun x => v x i) →\n          ∀ (p : FixedQuery.Eliminate.Query Unit U A I),\n            ComputablePred fun x =>\n              FixedQuery.Eliminate.Query.sat (FixedQuery.Front.seq B) g (fun a => ↑(u x a)) (v x) p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.Gates",
       "name": "FixedQuery.Wiring.gate_checks",
       "statement": "∀ {h B : ℕ} {X : Type} {S : Set (X → ℕ)} {a : X → FixedQuery.Anchor.Stop h}\n  {s : X → Fin 7 → FixedQuery.Anchor.Stop h} (g : FixedQuery.Wiring.Atom (Fin h)),\n  FixedQuery.Wiring.Readable S B a →\n    (∀ (i : Fin 7), FixedQuery.Wiring.Readable S B fun x => s x i) →\n      FixedQuery.Wiring.Checks S fun x => FixedQuery.Wiring.GateTests B g (a x) (s x)"
@@ -3215,6 +3508,36 @@
       "module": "FixedQuery.Half",
       "name": "FixedQuery.Half.parity",
       "statement": "∀ {P : ℕ → Prop},\n  (∀ (i j : ℕ), i ≤ j → P j → P i) →\n    ∀ (L : ℕ), 2 * FixedQuery.Half.errors (fun b => b % 2 = 1) P L ≤ L + 1"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.IndexForm",
+      "name": "FixedQuery.Front.compare",
+      "statement": "∀ {X A I U : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  2 ≤ B →\n    (∀ (a : A), Computable fun x => u x a) →\n      ∀ (t : FixedQuery.Eliminate.Term Unit A I),\n        FixedQuery.Front.Represents B g u b (FixedQuery.Eliminate.Form.pos t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.IndexForm",
+      "name": "FixedQuery.Front.divisible",
+      "statement": "∀ {X A I U : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  (∀ (a : A), Computable fun x => u x a) →\n    ∀ (d : ℕ) (hd : 0 < d) (t : FixedQuery.Eliminate.Term Unit A I),\n      FixedQuery.Front.Represents B g u b (FixedQuery.Eliminate.Form.dvd d hd t)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.IndexForm",
+      "name": "FixedQuery.Front.fixed_form",
+      "statement": "∀ {X A U : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  2 ≤ B →\n    (∀ (a : U), ComputablePred (g a)) →\n      (∀ (a : A), Computable fun x => u x a) →\n        ∀ (p : FixedQuery.Eliminate.Form Unit U A Empty),\n          ComputablePred fun x =>\n            FixedQuery.Eliminate.Form.sat (FixedQuery.Front.seq B) g (fun a => ↑(u x a)) Empty.elim\n              p"
     },
     {
       "axioms": [
@@ -5609,6 +5932,16 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Reach",
+      "name": "FixedQuery.Suffix.reach",
+      "statement": "∀ {Q : Type} [Fintype Q] [inst : Primcodable Q] (δ : ℕ → Q → Q) (hit : ℕ → Q → Bool),\n  Computable₂ δ →\n    Computable₂ hit →\n      ComputablePred fun p => ∃ k, hit (p.1 + k) (FixedQuery.Suffix.walk δ p.1 p.2 k) = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.Refinement",
       "name": "FixedQuery.Refinement.join_allowed",
       "statement": "∀ (a b : Option ℕ) (t : ℕ),\n  FixedQuery.Table.allowed (FixedQuery.Refinement.joinEntry a b) t = true ↔\n    FixedQuery.Table.allowed a t = true ∨ FixedQuery.Table.allowed b t = true"
@@ -5708,6 +6041,26 @@
       "module": "FixedQuery.Refinement",
       "name": "FixedQuery.Refinement.supremum_query",
       "statement": "∀ {σ : Type} (T : σ → Option ℕ) (keys : List σ) (t : ℕ),\n  FixedQuery.Table.allowed (FixedQuery.Refinement.supremum T keys) t = true ↔\n    ∃ s ∈ keys, FixedQuery.Table.allowed (T s) t = true"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Residue",
+      "name": "FixedQuery.Separation.congruence",
+      "statement": "∀ {X V : Type} [inst : Primcodable X] {k : ℕ} (base : X) (B : ℕ) (a : Fin k → ℤ) (v : Fin k → V)\n  (o : V) {l r : X → ℕ},\n  Computable l →\n    Computable r →\n      ∀ (d : ℕ),\n        0 < d →\n          ∃ F,\n            F.Effective ∧\n              ∀ (x : X) (s : ℕ) (ρ : V → FixedQuery.Local.Point),\n                (ρ o).block = 0 →\n                  (FixedQuery.Local.Formula.sat (x, s) F ρ ↔\n                    ↑d ∣ ↑(l x) - ↑(r x) + FixedQuery.Table.linear B a fun j => (ρ (v j)).index)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Residue",
+      "name": "FixedQuery.Separation.congruence_family",
+      "statement": "∀ {X V : Type} [inst : Primcodable X] {k : ℕ} (D : FixedQuery.Local.Blocks (X × ℕ)) (a : Fin k → ℤ)\n  (v : Fin k → V) (o : V) {l r : X → ℕ},\n  Computable l →\n    Computable r →\n      ∀ {f : Fin k → ℕ → ℕ},\n        (∀ (j : Fin k), Computable (f j)) →\n          ∀ (d : ℕ),\n            0 < d →\n              ∃ F,\n                F.Effective ∧\n                  ∀ (x : X) (s : ℕ) (ρ : V → FixedQuery.Local.Point),\n                    (ρ o).block = 0 →\n                      (FixedQuery.Local.Formula.sat (x, s) F ρ ↔\n                        ↑d ∣ ↑(l x) - ↑(r x) + ∑ j, a j * ↑(f j (ρ (v j)).index))"
     },
     {
       "axioms": [
@@ -6668,6 +7021,96 @@
         "Quot.sound",
         "propext"
       ],
+      "module": "FixedQuery.Separation",
+      "name": "FixedQuery.Separation.cells_cover",
+      "statement": "∀ {X : Type} (base : X) (x : X × ℕ) (n : ℕ), ∃ k, n ∈ (FixedQuery.Separation.dyadic base).cells x k"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Separation",
+      "name": "FixedQuery.Separation.cells_iff",
+      "statement": "∀ {X : Type} (base : X) (x : X × ℕ) (k n : ℕ),\n  n ∈ (FixedQuery.Separation.dyadic base).cells x k ↔\n    (k = 0 ∨ 2 ^ (x.2 + k) ≤ n) ∧ n < 2 ^ (x.2 + k + 1)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Separation",
+      "name": "FixedQuery.Separation.cells_zero",
+      "statement": "∀ {X : Type} (base : X) (x : X × ℕ), 0 ∈ (FixedQuery.Separation.dyadic base).cells x 0"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Separation",
+      "name": "FixedQuery.Separation.dyadic_cells",
+      "statement": "∀ {X : Type} [inst : Primcodable X] (base : X),\n  Computable₂ (FixedQuery.Separation.dyadic base).cells"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.Separation",
+      "name": "FixedQuery.Separation.primrec_power",
+      "statement": "∀ (B : ℕ), Primrec fun n => B ^ n"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SeparationAtom",
+      "name": "FixedQuery.Separation.Row.localRow_effective",
+      "statement": "∀ {X V : Type} {k : ℕ} (R : FixedQuery.Separation.Row X V k) [inst : Primcodable X],\n  Computable R.l →\n    Computable R.r →\n      ∀ (s : Finset (FixedQuery.Separation.Slot k)) (hs : s.Nonempty) (d : Bool),\n        (R.localRow s hs d).Effective"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SeparationCut",
+      "name": "FixedQuery.Separation.Row.dominates",
+      "statement": "∀ {X V : Type} {k : ℕ} (R : FixedQuery.Separation.Row X V k),\n  2 ≤ R.B →\n    ∀ {x : X × ℕ} {ρ : V → FixedQuery.Local.Point},\n      R.Good x ρ →\n        ∀ {L G : Finset (FixedQuery.Separation.Slot k)},\n          L.Nonempty →\n            FixedQuery.Separation.Gap (R.bno ρ) L G →\n              R.total G x.1 ρ ≠ 0 → (R.total L x.1 ρ).natAbs < (R.total G x.1 ρ).natAbs"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SeparationCut",
+      "name": "FixedQuery.Separation.split",
+      "statement": "∀ {J : Type} [inst : DecidableEq J] {p : J → ℕ} {S : Finset J},\n  ¬FixedQuery.Separation.Tight p S →\n    ∃ L ⊂ S, L.Nonempty ∧ (S \\ L).Nonempty ∧ FixedQuery.Separation.Gap p L (S \\ L)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SeparationPositive",
+      "name": "FixedQuery.Separation.positive",
+      "statement": "∀ {X V : Type} {k : ℕ} [inst : Primcodable X] (base : X) {B : ℕ},\n  2 ≤ B →\n    ∀ (a : Fin k → ℤ) (v : Fin k → V) (o : V) {l r : X → ℕ},\n      Computable l →\n        Computable r →\n          ∃ F,\n            F.Effective ∧\n              ∀ (x : X) (s : ℕ) (ρ : V → FixedQuery.Local.Point),\n                (∀ (j : V),\n                    (ρ j).index ∈ (FixedQuery.Separation.dyadic base).cells (x, s) (ρ j).block) →\n                  (ρ o).block = 0 →\n                    FixedQuery.Table.width (1 + ∑ j, (a j).natAbs) 1 ≤ s →\n                      l x + r x ≤ 2 ^ s →\n                        (FixedQuery.Local.Formula.sat (x, s) F ρ ↔\n                          0 ≤\n                            ↑(l x) - ↑(r x) + FixedQuery.Table.linear B a fun j => (ρ (v j)).index)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "module": "FixedQuery.Single",
       "name": "FixedQuery.Synthesis.emitted",
       "statement": "∀ (j : Bool),\n  ∃ h l e t g,\n    ∀ (a : Fin 2 → ℕ),\n      (a ∈ FixedQuery.Tag.emittedSet j ↔\n          ∃ v, v e = a 0 ∧ v t = a 1 ∧ ∀ (i : Fin l), FixedQuery.Wiring.Atom.Holds v (g i)) ∧\n        ∀ (v v' : Fin h → ℕ),\n          (v e = a 0 ∧ v t = a 1 ∧ ∀ (i : Fin l), FixedQuery.Wiring.Atom.Holds v (g i)) →\n            (v' e = a 0 ∧ v' t = a 1 ∧ ∀ (i : Fin l), FixedQuery.Wiring.Atom.Holds v' (g i)) →\n              v = v'"
@@ -6983,6 +7426,96 @@
       "module": "FixedQuery.Square",
       "name": "FixedQuery.Square.guard_unique",
       "statement": "∀ {B a b r s : ℕ},\n  2 ≤ B → 3 ≤ a → FixedQuery.Square.Guard B a b r → FixedQuery.Square.Guard B a b s → r = s"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixAtoms",
+      "name": "FixedQuery.Suffix.reads_bit",
+      "statement": "∀ {C V : Type} {u : ℕ → C → Bool} (c : C) (a : V),\n  FixedQuery.Suffix.Reads u (FixedQuery.Local.Word.bit c a)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixAtoms",
+      "name": "FixedQuery.Suffix.reads_conj",
+      "statement": "∀ {C V : Type} {u : ℕ → C → Bool} {p r : FixedQuery.Local.Word C V},\n  FixedQuery.Suffix.Reads u p → FixedQuery.Suffix.Reads u r → FixedQuery.Suffix.Reads u (p.conj r)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixAtoms",
+      "name": "FixedQuery.Suffix.reads_le",
+      "statement": "∀ {C V : Type} {u : ℕ → C → Bool} (a b : V),\n  FixedQuery.Suffix.Reads u (FixedQuery.Local.Word.le a b)"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixAtoms",
+      "name": "FixedQuery.Suffix.reads_neg",
+      "statement": "∀ {C V : Type} {u : ℕ → C → Bool} {p : FixedQuery.Local.Word C V},\n  FixedQuery.Suffix.Reads u p → FixedQuery.Suffix.Reads u p.neg"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixAtoms",
+      "name": "FixedQuery.Suffix.reads_top",
+      "statement": "∀ {C V : Type} {u : ℕ → C → Bool}, FixedQuery.Suffix.Reads u FixedQuery.Local.Word.top"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixEx",
+      "name": "FixedQuery.Suffix.reads_ex",
+      "statement": "∀ {C V : Type} {u : ℕ → C → Bool} [Fintype C] [inst : Primcodable (C → Bool)],\n  Computable u →\n    ∀ {p : FixedQuery.Local.Word C (Option V)},\n      FixedQuery.Suffix.Reads u p → FixedQuery.Suffix.Reads u p.ex"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixWord",
+      "name": "FixedQuery.Suffix.point",
+      "statement": "∀ {I X : Type} [inst : Primcodable I] [inst_1 : Primcodable X] {B : FixedQuery.Local.Blocks I}\n  (p : FixedQuery.Local.Formula B Empty),\n  p.Effective →\n    Computable₂ B.cells →\n      Computable B.start →\n        ∀ {choose : X → I},\n          Computable choose →\n            ∀ {P : X → Prop},\n              (∀ (x : X), P x ↔ FixedQuery.Local.Formula.sat (choose x) p Empty.elim) →\n                ComputablePred P"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixWord",
+      "name": "FixedQuery.Suffix.reads",
+      "statement": "∀ {C V : Type} [Fintype C] [inst : Primcodable (C → Bool)] {u : ℕ → C → Bool},\n  Computable u → ∀ (p : FixedQuery.Local.Word C V), FixedQuery.Suffix.Reads u p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.SuffixWord",
+      "name": "FixedQuery.Suffix.word",
+      "statement": "∀ {C X : Type} [Fintype C] [inst : Primcodable (C → Bool)] [inst_1 : Primcodable X]\n  {u : ℕ → C → Bool} (p : FixedQuery.Local.Word C Empty),\n  Computable u →\n    ∀ {w : X → ℕ → C → Bool},\n      Computable₂ w →\n        ∀ {n t : X → ℕ},\n          Computable n →\n            Computable t →\n              (∀ (x : X) (k : ℕ), w x (n x + k) = u (t x + k)) →\n                ComputablePred fun x => FixedQuery.Local.Word.sat (w x) p Empty.elim"
     },
     {
       "axioms": [
@@ -7713,6 +8246,26 @@
       "module": "FixedQuery.ThreeFO",
       "name": "FixedQuery.Three.sign_correct",
       "statement": "∀ {B : ℕ},\n  2 ≤ B →\n    ∀ (ρ : FixedQuery.Three.Env) (p : FixedQuery.Three.Triple) (s : FixedQuery.Three.Sign),\n      FixedQuery.Three.baseSat B ρ (FixedQuery.Three.compile B (FixedQuery.Three.signTest p s)) ↔\n        s.matchesValue\n          (FixedQuery.Three.row B p.a p.b p.c (FixedQuery.Three.Term.val B ρ p.x)\n            (FixedQuery.Three.Term.val B ρ p.y) (FixedQuery.Three.Term.val B ρ p.z))"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.ToPoints",
+      "name": "FixedQuery.Front.decide_form",
+      "statement": "∀ {X A U : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X)\n  {p : FixedQuery.Eliminate.Form Unit U A Empty},\n  FixedQuery.Front.Represents B g u b p →\n    ComputablePred fun x =>\n      FixedQuery.Eliminate.Form.sat (FixedQuery.Front.seq B) g (fun a => ↑(u x a)) Empty.elim p"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "module": "FixedQuery.ToPoints",
+      "name": "FixedQuery.Front.lift_atoms",
+      "statement": "∀ {X A I U : Type} [inst : Primcodable X] {B : ℕ} {g : U → ℕ → Prop} {u : X → A → ℕ} (b : X),\n  (∀ (a : U), ComputablePred (g a)) →\n    (∀ {J : Type} (t : FixedQuery.Eliminate.Term Unit A J),\n        FixedQuery.Front.Represents B g u b (FixedQuery.Eliminate.Form.pos t)) →\n      (∀ {J : Type} (d : ℕ) (hd : 0 < d) (t : FixedQuery.Eliminate.Term Unit A J),\n          FixedQuery.Front.Represents B g u b (FixedQuery.Eliminate.Form.dvd d hd t)) →\n        ∀ (p : FixedQuery.Eliminate.Form Unit U A I), FixedQuery.Front.Represents B g u b p"
     },
     {
       "axioms": [
